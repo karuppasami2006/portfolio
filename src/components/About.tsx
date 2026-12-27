@@ -12,65 +12,61 @@ const iconMap: Record<HighlightItem['icon'], React.FC<{ className?: string }>> =
 
 export const About: React.FC = () => {
   return (
-    <section
-      id="about"
-      className="border-b border-[#232A2E]/70 bg-[#121619] py-20 sm:py-24"
-    >
+    <section id="about" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="About Me"
-          title="A Little About Me"
-          description="Independent web developer combining creative direction, modern frontend engineering, and AI-assisted workflows."
-        />
+        <div className="pointer-events-auto rounded-3xl border border-indigo-200/80 bg-white/82 p-6 shadow-xl shadow-indigo-500/10 backdrop-blur-xl sm:p-10">
+          <SectionHeader
+            eyebrow="Scene 02 · The Portal"
+            title="A Little About Me"
+            accentWord="About Me"
+            description="Final-year B.Tech IT student and independent web developer crafting responsive, creative digital experiences."
+          />
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Narrative */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.45 }}
-            className="space-y-4 lg:col-span-7"
-          >
-            {aboutParagraphs.map((paragraph, index) => (
-              <p
-                key={index}
-                className="text-base leading-relaxed text-[#A0AAA5] sm:text-[17px]"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </motion.div>
-
-          {/* Three Highlight Cards */}
-          <div className="grid gap-4 lg:col-span-5">
-            {aboutHighlights.map((item, idx) => {
-              const Icon = iconMap[item.icon];
-              return (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 16 }}
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="space-y-4 lg:col-span-7">
+              {aboutParagraphs.map((paragraph, index) => (
+                <motion.p
+                  key={index}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="group rounded-2xl border border-[#232A2E] bg-[#171C1F] p-5 transition-all duration-300 hover:border-[#B7F34A]/40 hover:shadow-glow-sm"
+                  transition={{ duration: 0.4, delay: index * 0.05 }}
+                  className="text-base leading-relaxed text-slate-600 sm:text-[17px]"
                 >
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#232A2E] bg-[#121619] text-[#B7F34A] transition-colors group-hover:border-[#B7F34A]/40">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+                  {paragraph}
+                </motion.p>
+              ))}
+            </div>
+
+            <div className="grid gap-4 self-start lg:col-span-5">
+              {aboutHighlights.map((item, idx) => {
+                const Icon = iconMap[item.icon];
+                return (
+                  <motion.div
+                    key={item.id}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-40px' }}
+                    transition={{ duration: 0.4, delay: idx * 0.08 }}
+                    className="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-5 transition-all hover:border-sky-300 hover:bg-white"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white shadow-sm">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <h3 className="font-display text-base font-semibold text-slate-900">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-display text-base font-semibold text-[#F5F7F5]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#A0AAA5]">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

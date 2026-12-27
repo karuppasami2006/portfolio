@@ -6,17 +6,17 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0B0D0F] py-12">
+    <footer className="relative z-10 border-t border-indigo-200/80 bg-white/85 py-12 backdrop-blur-md">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-8 border-b border-[#232A2E] pb-10 md:flex-row md:items-center">
+        <div className="flex flex-col justify-between gap-8 border-b border-indigo-100 pb-8 md:flex-row md:items-center">
           <div>
             <a
               href="#home"
-              className="font-display text-xl font-bold tracking-tight text-[#F5F7F5]"
+              className="font-display text-xl font-bold tracking-tight text-slate-900"
             >
-              Karuppasami<span className="text-[#B7F34A]">_S</span>
+              Karuppasami<span className="text-indigo-600">_S</span>
             </a>
-            <p className="mt-2 text-sm text-[#A0AAA5]">
+            <p className="mt-2 text-sm text-slate-600">
               Designed with creativity. Built with purpose.
             </p>
           </div>
@@ -26,7 +26,7 @@ export const Footer: React.FC = () => {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm text-[#A0AAA5] transition-colors hover:text-[#F5F7F5]"
+                className="text-sm text-slate-600 transition-colors hover:text-indigo-600"
               >
                 {item.label}
               </a>
@@ -38,7 +38,7 @@ export const Footer: React.FC = () => {
               href={siteConfig.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#A0AAA5] transition-colors hover:text-[#B7F34A]"
+              className="text-slate-600 hover:text-indigo-600"
             >
               GitHub
             </a>
@@ -46,7 +46,7 @@ export const Footer: React.FC = () => {
               href={siteConfig.links.fiverr}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#A0AAA5] transition-colors hover:text-[#B7F34A]"
+              className="text-slate-600 hover:text-rose-500"
             >
               Fiverr
             </a>
@@ -54,18 +54,18 @@ export const Footer: React.FC = () => {
               href={siteConfig.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#A0AAA5] transition-colors hover:text-[#B7F34A]"
+              className="text-slate-600 hover:text-indigo-600"
             >
               LinkedIn
             </a>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-3 text-xs text-[#A0AAA5] sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-slate-500 sm:flex-row sm:items-center">
           <p>
             &copy; {currentYear} {siteConfig.brandName}. All rights reserved.
           </p>
-          <p>Built with React, TypeScript &amp; Tailwind CSS.</p>
+          <p>Shinobi Dimension · React, TypeScript &amp; Three.js</p>
         </div>
       </div>
     </footer>

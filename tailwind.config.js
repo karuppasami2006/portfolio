@@ -4,23 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: {
-          primary: '#0B0D0F',
-          secondary: '#121619',
-          card: '#171C1F',
-        },
-        text: {
-          primary: '#F5F7F5',
-          secondary: '#A0AAA5',
-        },
-        accent: {
-          DEFAULT: '#B7F34A',
-          hover: '#C8F86E',
-          muted: 'rgba(183, 243, 74, 0.12)',
-        },
-        border: {
-          subtle: '#232A2E',
-          strong: '#30393E',
+        shinobi: {
+          navy: '#090B1A',
+          violet: '#39206D',
+          purple: '#8657FF',
+          crimson: '#FF4D6D',
+          moonlight: '#E6E8F2',
+          cyan: '#27D8E8',
         },
       },
       fontFamily: {
@@ -28,8 +18,9 @@ export default {
         display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        glow: '0 0 30px -8px rgba(183, 243, 74, 0.28)',
-        'glow-sm': '0 0 18px -6px rgba(183, 243, 74, 0.22)',
+        'chakra-glow': '0 0 32px -6px rgba(134, 87, 255, 0.45)',
+        'cyan-glow': '0 0 26px -6px rgba(39, 216, 232, 0.4)',
+        'crimson-glow': '0 0 26px -6px rgba(255, 77, 109, 0.4)',
       },
     },
   },

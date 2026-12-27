@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 interface SectionHeaderProps {
   eyebrow: string;
   title: string;
+  accentWord?: string;
   description?: string;
   align?: 'left' | 'center';
 }
@@ -11,10 +12,27 @@ interface SectionHeaderProps {
 export const SectionHeader: React.FC<SectionHeaderProps> = ({
   eyebrow,
   title,
+  accentWord,
   description,
   align = 'left',
 }) => {
   const alignment = align === 'center' ? 'text-center mx-auto' : 'text-left';
+
+  const renderTitle = () => {
+    if (!accentWord || !title.includes(accentWord)) {
+      return title;
+    }
+    const [before, after] = title.split(accentWord);
+    return (
+      <>
+        {before}
+        <span className="bg-gradient-to-r from-indigo-600 via-sky-500 to-rose-500 bg-clip-text text-transparent">
+          {accentWord}
+        </span>
+        {after}
+      </>
+    );
+  };
 
   return (
     <motion.div
@@ -22,17 +40,17 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.45, ease: 'easeOut' }}
-      className={`max-w-2xl ${alignment} mb-12 md:mb-14`}
+      className={`max-w-2xl ${alignment} mb-10 md:mb-12`}
     >
-      <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#B7F34A]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#B7F34A]" aria-hidden="true" />
+      <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/90 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-indigo-700">
+        <span className="h-1.5 w-1.5 rounded-full bg-rose-500" aria-hidden="true" />
         {eyebrow}
       </span>
-      <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F7F5] sm:text-4xl">
-        {title}
+      <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        {renderTitle()}
       </h2>
       {description && (
-        <p className="mt-3.5 text-base leading-relaxed text-[#A0AAA5] sm:text-lg">
+        <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
           {description}
         </p>
       )}

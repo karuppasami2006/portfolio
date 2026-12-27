@@ -5,8 +5,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #0b0d0f;
-    color: #f5f7f5;
+    background-color: #eef6ff;
+    color: #0f172a;
   }
 
   body {
@@ -23,23 +23,28 @@
   }
 }
 
-/* Subtle dot-grid background utility */
-.bg-grid-pattern {
-  background-image: radial-gradient(rgba(160, 170, 165, 0.14) 1px, transparent 1px);
-  background-size: 28px 28px;
+.bg-shinobi-grid {
+  background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+  background-size: 30px 30px;
 }
 
-/* Custom dark scrollbar */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Fresh light scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0d0f;
+  background: #eef6ff;
 }
 ::-webkit-scrollbar-thumb {
-  background: #232a2e;
+  background: #c7d2fe;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #30393e;
+  background: #6366f1;
 }
