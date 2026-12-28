@@ -4,13 +4,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        shinobi: {
-          navy: '#090B1A',
-          violet: '#39206D',
-          purple: '#8657FF',
-          crimson: '#FF4D6D',
-          moonlight: '#E6E8F2',
-          cyan: '#27D8E8',
+        solar: {
+          yellow: '#FFD43B',
+          orange: '#FF8C42',
+          blue: '#35B8FF',
+          cyan: '#36E0D0',
+          mars: '#FF654F',
+          jupiter: '#FFB15C',
+          saturn: '#B79CFF',
+          purple: '#7047FF',
+          navy: '#080D25',
+          white: '#FFFFFF',
         },
       },
       fontFamily: {
@@ -18,9 +22,9 @@ export default {
         display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        'chakra-glow': '0 0 32px -6px rgba(134, 87, 255, 0.45)',
-        'cyan-glow': '0 0 26px -6px rgba(39, 216, 232, 0.4)',
-        'crimson-glow': '0 0 26px -6px rgba(255, 77, 109, 0.4)',
+        'solar-glow': '0 0 36px -6px rgba(255, 212, 59, 0.45)',
+        'cosmic-glow': '0 0 36px -6px rgba(112, 71, 255, 0.4)',
+        'cyan-glow': '0 0 30px -6px rgba(54, 224, 208, 0.4)',
       },
     },
   },

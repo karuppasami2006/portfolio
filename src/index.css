@@ -4,9 +4,8 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    background-color: #eef6ff;
-    color: #0f172a;
+    background-color: #080d25;
+    color: #ffffff;
   }
 
   body {
@@ -23,28 +22,52 @@
   }
 }
 
-.bg-shinobi-grid {
-  background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
-  background-size: 30px 30px;
+.solar-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 25, 62, 0.78) 0%,
+    rgba(12, 18, 48, 0.68) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.solar-stars-bg {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 1px),
+    radial-gradient(rgba(53, 184, 255, 0.45) 1px, transparent 1px),
+    radial-gradient(rgba(255, 212, 59, 0.4) 1.5px, transparent 1.5px);
+  background-size: 90px 90px, 140px 140px, 210px 210px;
+  background-position: 0 0, 35px 55px, 90px 20px;
+}
+
+/* Custom sleek space scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #080d25;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ffd43b, #7047ff, #35b8ff);
+  border-radius: 9999px;
+}
+
+/* Subtle slim scrollbar inside docked overlays */
+.panel-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.panel-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 9999px;
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 9999px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
-
-/* Fresh light scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #eef6ff;
-}
-::-webkit-scrollbar-thumb {
-  background: #c7d2fe;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #6366f1;
 }
